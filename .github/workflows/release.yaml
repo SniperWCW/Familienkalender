@@ -1,0 +1,56 @@
+name: Release
+
+# Wird die Version in manifest.json angehoben, entsteht automatisch
+# ein Tag (v<version>) samt GitHub-Release mit generierten Release-Notes.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/familienplaner/manifest.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Version lesen und prüfen
+        id: version
+        run: |
+          VERSION=$(jq -r .version custom_components/familienplaner/manifest.json)
+          CONST=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' custom_components/familienplaner/const.py)
+          CARD=$(sed -n 's/^const FP_CARD_VERSION = "\(.*\)";/\1/p' custom_components/familienplaner/frontend/familienplaner-card.js)
+          echo "manifest=$VERSION const=$CONST card=$CARD"
+          if [ "$VERSION" != "$CONST" ] || [ "$VERSION" != "$CARD" ]; then
+            echo "::error::Versionen in manifest.json, const.py und familienplaner-card.js müssen übereinstimmen."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Prüfen, ob das Tag schon existiert
+        id: exists
+        run: |
+          if git rev-parse -q --verify "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag ${{ steps.version.outputs.tag }} existiert bereits – nichts zu tun."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tag und Release erstellen
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --target "${{ github.sha }}" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --generate-notes

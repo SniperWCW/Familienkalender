@@ -96,3 +96,7 @@ Die Regel-Engine (`matching.py`) ist frei von Home-Assistant-Abhängigkeiten und
 ## Lizenz
 
 MIT
+
+## Release
+
+Wird die `version` in `custom_components/familienplaner/manifest.json` angehoben (und gleichzeitig `VERSION` in `const.py` sowie `FP_CARD_VERSION` in der Karte), erstellt der Workflow `Release` nach dem Push auf `main` automatisch das Tag `v<version>` mit GitHub-Release und generierten Release-Notes. Stimmen die drei Versionen nicht überein, bricht er ab.
