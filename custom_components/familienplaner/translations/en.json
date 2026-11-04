@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Familienplaner",
+        "description": "Choose the calendars the family planner should read events from (e.g. your shared Google Calendar). Add people and assignment rules afterwards via \"Configure\".",
+        "data": {
+          "calendars": "Calendars"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Familienplaner is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Familienplaner",
+        "description": "What would you like to manage? Changes are saved immediately.",
+        "menu_options": {
+          "persons": "People",
+          "calendars": "Calendars",
+          "rules": "Assignment rules",
+          "settings": "Behavior",
+          "finish": "Done"
+        }
+      },
+      "persons": {
+        "title": "People",
+        "description": "Current people: {persons}",
+        "menu_options": {
+          "add_person": "Add person",
+          "edit_person": "Edit person",
+          "delete_person": "Delete person",
+          "init": "Back"
+        }
+      },
+      "add_person": {
+        "title": "Add person",
+        "data": {
+          "name": "Name",
+          "color": "Color"
+        }
+      },
+      "edit_person": {
+        "title": "Edit person",
+        "data": {
+          "person": "Person"
+        }
+      },
+      "edit_person_form": {
+        "title": "Edit person",
+        "data": {
+          "name": "Name",
+          "color": "Color"
+        }
+      },
+      "delete_person": {
+        "title": "Delete person",
+        "description": "The person is also removed from all rules. Rules left without a person are deleted.",
+        "data": {
+          "person": "Person"
+        }
+      },
+      "calendars": {
+        "title": "Calendars",
+        "description": "Events are read from these calendars.",
+        "data": {
+          "calendars": "Calendars"
+        }
+      },
+      "rules": {
+        "title": "Assignment rules",
+        "description": "Rules are checked from top to bottom.\n\n{rules}",
+        "menu_options": {
+          "add_rule": "Add rule",
+          "delete_rule": "Delete rule",
+          "move_rule": "Move rule to top",
+          "init": "Back"
+        }
+      },
+      "add_rule": {
+        "title": "Add rule",
+        "description": "For the \"Calendar\" field enter the entity ID, e.g. calendar.family. For \"Regex\" the pattern is a regular expression.",
+        "data": {
+          "field": "Field",
+          "operator": "Condition",
+          "pattern": "Pattern",
+          "persons": "Assign to",
+          "case_sensitive": "Case sensitive"
+        }
+      },
+      "delete_rule": {
+        "title": "Delete rule",
+        "data": {
+          "rule": "Rule"
+        }
+      },
+      "move_rule": {
+        "title": "Prioritize rule",
+        "data": {
+          "rule": "Rule"
+        }
+      },
+      "settings": {
+        "title": "Behavior",
+        "description": "\"Multiple people\": if several rules match, the event shows for everyone. Without it, the first matching rule wins.",
+        "data": {
+          "fallback": "If no rule matches",
+          "multi": "Allow multiple people per event"
+        }
+      }
+    },
+    "error": {
+      "name_required": "Please enter a name.",
+      "name_exists": "This name already exists.",
+      "invalid_pattern": "Pattern is empty or not a valid regular expression.",
+      "persons_required": "Please choose at least one person."
+    }
+  },
+  "selector": {
+    "rule_field": {
+      "options": {
+        "summary": "Title",
+        "location": "Location",
+        "description": "Description",
+        "calendar": "Calendar (entity ID)"
+      }
+    },
+    "rule_operator": {
+      "options": {
+        "contains": "contains",
+        "equals": "equals",
+        "starts_with": "starts with",
+        "regex": "Regular expression"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "{person} events today"
+      },
+      "next": {
+        "name": "{person} next event"
+      },
+      "unassigned": {
+        "name": "Unassigned events"
+      }
+    }
+  }
+}

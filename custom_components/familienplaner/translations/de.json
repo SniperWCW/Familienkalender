@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Familienplaner einrichten",
+        "description": "Wähle die Kalender, aus denen der Familienplaner Termine lesen soll (z. B. den gemeinsamen Google Kalender). Personen und Zuordnungs-Regeln legst du danach unter „Konfigurieren“ an.",
+        "data": {
+          "calendars": "Kalender"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Der Familienplaner ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Familienplaner",
+        "description": "Was möchtest du verwalten? Änderungen werden sofort gespeichert.",
+        "menu_options": {
+          "persons": "Personen",
+          "calendars": "Kalender",
+          "rules": "Zuordnungs-Regeln",
+          "settings": "Verhalten",
+          "finish": "Fertig"
+        }
+      },
+      "persons": {
+        "title": "Personen",
+        "description": "Aktuelle Personen: {persons}",
+        "menu_options": {
+          "add_person": "Person hinzufügen",
+          "edit_person": "Person bearbeiten",
+          "delete_person": "Person löschen",
+          "init": "Zurück"
+        }
+      },
+      "add_person": {
+        "title": "Person hinzufügen",
+        "data": {
+          "name": "Name",
+          "color": "Farbe"
+        }
+      },
+      "edit_person": {
+        "title": "Person bearbeiten",
+        "data": {
+          "person": "Person"
+        }
+      },
+      "edit_person_form": {
+        "title": "Person bearbeiten",
+        "data": {
+          "name": "Name",
+          "color": "Farbe"
+        }
+      },
+      "delete_person": {
+        "title": "Person löschen",
+        "description": "Die Person wird auch aus allen Regeln entfernt. Regeln ohne Person werden gelöscht.",
+        "data": {
+          "person": "Person"
+        }
+      },
+      "calendars": {
+        "title": "Kalender",
+        "description": "Aus diesen Kalendern werden Termine gelesen.",
+        "data": {
+          "calendars": "Kalender"
+        }
+      },
+      "rules": {
+        "title": "Zuordnungs-Regeln",
+        "description": "Regeln werden von oben nach unten geprüft.\n\n{rules}",
+        "menu_options": {
+          "add_rule": "Regel hinzufügen",
+          "delete_rule": "Regel löschen",
+          "move_rule": "Regel nach ganz oben schieben",
+          "init": "Zurück"
+        }
+      },
+      "add_rule": {
+        "title": "Regel hinzufügen",
+        "description": "Beim Feld „Kalender“ gibst du die Entity-ID an, z. B. calendar.familie. Bei „Regex“ ist das Muster ein regulärer Ausdruck.",
+        "data": {
+          "field": "Feld",
+          "operator": "Bedingung",
+          "pattern": "Muster",
+          "persons": "Zuordnen zu",
+          "case_sensitive": "Groß-/Kleinschreibung beachten"
+        }
+      },
+      "delete_rule": {
+        "title": "Regel löschen",
+        "data": {
+          "rule": "Regel"
+        }
+      },
+      "move_rule": {
+        "title": "Regel priorisieren",
+        "data": {
+          "rule": "Regel"
+        }
+      },
+      "settings": {
+        "title": "Verhalten",
+        "description": "„Mehrere Personen“: Passen mehrere Regeln, erscheint der Termin bei allen. Ohne diese Option gewinnt die erste passende Regel.",
+        "data": {
+          "fallback": "Wenn keine Regel passt",
+          "multi": "Mehrere Personen pro Termin zulassen"
+        }
+      }
+    },
+    "error": {
+      "name_required": "Bitte einen Namen eingeben.",
+      "name_exists": "Diesen Namen gibt es bereits.",
+      "invalid_pattern": "Muster ist leer oder kein gültiger regulärer Ausdruck.",
+      "persons_required": "Bitte mindestens eine Person wählen."
+    }
+  },
+  "selector": {
+    "rule_field": {
+      "options": {
+        "summary": "Betreff",
+        "location": "Ort",
+        "description": "Beschreibung",
+        "calendar": "Kalender (Entity-ID)"
+      }
+    },
+    "rule_operator": {
+      "options": {
+        "contains": "enthält",
+        "equals": "ist gleich",
+        "starts_with": "beginnt mit",
+        "regex": "Regulärer Ausdruck"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "{person} Termine heute"
+      },
+      "next": {
+        "name": "{person} Nächster Termin"
+      },
+      "unassigned": {
+        "name": "Nicht zugeordnete Termine"
+      }
+    }
+  }
+}

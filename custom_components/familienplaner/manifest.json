@@ -1,0 +1,14 @@
+{
+  "domain": "familienplaner",
+  "name": "Familienplaner",
+  "codeowners": ["@SniperWCW"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "calendar"],
+  "documentation": "https://github.com/SniperWCW/Familienkalender",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SniperWCW/Familienkalender/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
