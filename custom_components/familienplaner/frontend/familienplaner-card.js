@@ -108,6 +108,10 @@ class FamilienplanerCard extends HTMLElement {
     this._cfg.start_hour = Math.max(0, Math.min(22, Number(this._cfg.start_hour)));
     this._cfg.end_hour = Math.max(this._cfg.start_hour + 1, Math.min(24, Number(this._cfg.end_hour)));
     this._view = this._cfg.view === "week" ? "week" : "day";
+    // Unveränderte Konfiguration (z. B. Einbettung in andere Dashboards) löst kein Neuladen aus
+    const sig = JSON.stringify(this._cfg);
+    if (sig === this._cfgSig && this._loadedKey) return;
+    this._cfgSig = sig;
     this._loadedKey = null;
     if (this._hass) this._load();
     else this._render();
@@ -125,7 +129,12 @@ class FamilienplanerCard extends HTMLElement {
   connectedCallback() {
     this._timers.push(setInterval(() => this._render(), 60000));
     this._timers.push(setInterval(() => this._load(true), 300000));
-    if (this._hass) this._load(true);
+    // Wird die Karte nur umgehängt, genügen frische Daten (< 5 min) ohne erneuten Abruf
+    const fresh = this._loadedAt && Date.now() - this._loadedAt < 300000;
+    if (this._hass) {
+      if (fresh && this._loadedKey) this._render();
+      else this._load(true);
+    }
   }
 
   disconnectedCallback() {
@@ -181,6 +190,7 @@ class FamilienplanerCard extends HTMLElement {
       this._events = (res.events || []).map((e) => this._normalize(e));
       this._error = null;
       this._loadedKey = key;
+      this._loadedAt = Date.now();
     } catch (err) {
       if (token !== this._token) return;
       this._error = err?.message || this._t().error;
