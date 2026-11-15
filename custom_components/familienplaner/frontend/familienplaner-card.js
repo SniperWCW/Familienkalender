@@ -1,5 +1,5 @@
 /* Familienplaner Card – Tages- und Wochenplan pro Person (Home Assistant) */
-const FP_CARD_VERSION = "0.1.0";
+const FP_CARD_VERSION = "0.1.1";
 
 const FP_I18N = {
   de: {
